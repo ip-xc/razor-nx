@@ -50,6 +50,7 @@ std::atomic<uint32_t> g_surface_epoch{0};
 AppletOperationMode g_op_mode = AppletOperationMode_Handheld;  // the console's real mode
 std::atomic<bool> g_docked{false};  // the mode the output follows: the real one, or ReverseNX-RT's when picked
 bool g_saltynx = true;              // the saltynx setting
+bool g_video_recording = false;     // the video_recording setting
 
 app::Mode ScreenMode() {
     return g_docked ? app::Mode{1920, 1080} : app::Mode{1280, 720};
@@ -237,6 +238,7 @@ toml::table Table() {
                   {"draw_copy", gpu::g_draw_copy.load()},
                   {"static_vertices", gpu::g_static_vertices.load()},
                   {"saltynx", g_saltynx},
+                  {"video_recording", g_video_recording},
                   {"profile", g_profile},
                   {"fps_counter", g_fps_counter},
                   {"frame_generation", g_frame_generation.load()},
@@ -310,6 +312,7 @@ void Load() {
     gpu::g_draw_copy = t["draw_copy"].value_or(gpu::g_draw_copy.load());
     gpu::g_static_vertices = t["static_vertices"].value_or(gpu::g_static_vertices.load());
     g_saltynx = t["saltynx"].value_or(g_saltynx);
+    g_video_recording = t["video_recording"].value_or(g_video_recording);
     g_profile = t["profile"].value_or(g_profile);
     g_fps_counter = t["fps_counter"].value_or(g_fps_counter);
     g_frame_generation = t["frame_generation"].value_or(false);
@@ -535,6 +538,16 @@ int main(int, char**) {
               "(not from the album).");
         appletUnlockExit();
         return 1;
+    }
+
+    // The Capture button held saves the last 30 seconds, if the installed game hbmenu was started from lets a title ask
+    // for it. The system takes 96 MB for that, before the game takes its own.
+    if (g_video_recording) {
+        bool can = false;
+        Result supported = appletIsGamePlayRecordingSupported(&can);
+        Result init = appletInitializeGamePlayRecording();
+        Result on = R_SUCCEEDED(init) ? appletSetGamePlayRecordingState(true) : init;
+        LOGI("video recording: supported %d (0x%x), init 0x%x, on 0x%x", int(can), supported, init, on);
     }
 
     app::GameFiles game;

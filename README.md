@@ -230,6 +230,7 @@ the next start. The most useful ones:
 | `anisotropic_filtering` | `0` | `0` as the game asks; `2` to `16` sharpen slanted surfaces and cost GPU time |
 | `cpu_mhz` | `1785` | CPU clock while the game runs. Set `0` with sys-clk or Horizon OC |
 | `fps_counter` | `true` | FPS counter on from the start |
+| `video_recording` | `false` | `true`: hold the Capture button to save about the last 25 seconds as a video (720p, 30 fps). Takes 96 MB of memory. Whether it works can depend on the installed game the homebrew menu was started from |
 | `frame_generation` | `false` | Lossless Scaling's frame generation. **Not used yet:** leave it off, it is not tested with this game |
 
 ## Debugging
