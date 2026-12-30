@@ -14,6 +14,11 @@ graphics API), DirectSound and the controllers.
 > need your own legally obtained copy of *Need for Speed: Most Wanted* for the original Xbox (title ID `4541007B`,
 > XDK 5849). The recompiled code is generated on your own PC from your own XBE, see [Building](#building).
 
+https://github.com/user-attachments/assets/d4b2c7a6-6971-445c-84c9-044dae43895b
+
+<sub>Ten seconds of a quick race in 720p, recorded on the Switch. The console records at 30 fps, the game itself runs at the
+rate shown by the counter.</sub>
+
 ![A race through the city, 59 fps in 720p](images/race-statue.jpg)
 
 ## Status
