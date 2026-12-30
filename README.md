@@ -29,6 +29,7 @@ An early version: quick races are playable from the start to the finish line.
 | Performance | 52 to 60 fps in races at 1280x720 in handheld mode, 60 fps in the main menu. See [Measured on a Switch](#measured-on-a-switch) |
 | Career, police chases, profiles and saves | Not tested yet |
 | Docked mode, long sessions | Not tested yet |
+| Frame Generation (Lossless Scaling) | Not used yet. The code from fable-nx is included but off, and not tested with this game |
 | Online | ❌ (network is stubbed: link down) |
 | Tested on | One Switch in handheld mode, started in title mode. No emulator |
 
@@ -224,7 +225,7 @@ the next start. The most useful ones:
 | `anisotropic_filtering` | `0` | `0` as the game asks; `2` to `16` sharpen slanted surfaces and cost GPU time |
 | `cpu_mhz` | `1785` | CPU clock while the game runs. Set `0` with sys-clk or Horizon OC |
 | `fps_counter` | `true` | FPS counter on from the start |
-| `frame_generation` | `false` | Shows 30 fps as 60. Needs your own `Lossless.dll`. **Not tested with this game yet** |
+| `frame_generation` | `false` | Lossless Scaling's frame generation. **Not used yet:** leave it off, it is not tested with this game |
 
 ## Debugging
 - `logs/razor.log`: every 10 s `perf:` lines (frame rate, frame times, GPU time, render thread), `slow:` lines for single
@@ -246,8 +247,8 @@ the next start. The most useful ones:
 - **[XboxXBE-Recomp](https://github.com/TGP482/XboxXBE-Recomp)** (recompiler and runtime): TGP482.
 - **[mvp-nx](https://github.com/xsaja/mvp-nx)** (the Switch layer and deko3d renderer this port is based on): xsaja.
   It credits ChanseyIsTheBest, maddog847, gerisson1996 (BLACK-NX-PORT), RanggaCasper, StevensND, R-drg and others.
-- **[fable-nx](https://github.com/ip-xc/fable-nx)**: the port this one starts from.
-- **Frame generation:** the library in `third_party/lsfg-deko3d` (PalindromicBreadLoaf, Dolphin-NX) and its GPU side, from
+- **[fable-nx](https://github.com/ip-xc/fable-nx)**: my own port of Fable: The Lost Chapters, which this one starts from.
+- **Frame generation** (not used yet): the library in `third_party/lsfg-deko3d` (PalindromicBreadLoaf, Dolphin-NX) and its GPU side, from
   [NetherSX2_nx](https://github.com/NaGaa95/NetherSX2_nx), GPL-3.0-or-later. No part of Lossless Scaling is included.
 - **[deko3d](https://github.com/devkitPro/deko3d)** and **[uam](https://github.com/devkitPro/uam)**: fincs.
   **[libnx](https://github.com/switchbrew/libnx)** and **[devkitPro](https://devkitpro.org)**.
