@@ -1,0 +1,10 @@
+#!/bin/sh
+# local guard: no game files, no generated code, no Lossless.dll (under any name), no executables, no shaders made from it
+bad=0
+for f in $(git diff --cached --name-only --diff-filter=ACMR | tr ' ' '?'); do
+  case "$f" in *[Ll]ossless*.dll|*.dksh|lsfg/*|*.xbe|*.iso|*.nro|game/assets/*|game/generated/*|game-dump*|switch.local.json|autopress*|padnow|diagnow)
+    echo "blocked: $f"; bad=1; continue;; esac
+  m=$(git cat-file blob ":$f" 2>/dev/null | head -c 4 | od -An -tx1 | tr -d ' \n')
+  case "$m" in 4d5a*|444b5348|58424548) echo "blocked (executable, shader or XBE): $f"; bad=1;; esac
+done
+exit $bad

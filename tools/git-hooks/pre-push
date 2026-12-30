@@ -1,0 +1,10 @@
+#!/bin/sh
+# local guard: the same for everything in the commits to be pushed
+while read -r lref lsha rref rsha; do
+  case "$lsha" in *[!0]*) ;; *) continue;; esac
+  case "$rsha" in *[!0]*) range="$rsha..$lsha";; *) range="$lsha";; esac
+  list=$(git rev-list --objects "$range") || exit 1
+  if echo "$list" | grep -qiE 'lossless[^/]*\.dll$|\.dksh$|\.xbe$|\.nro$|\.iso$| game/generated/| game/assets/| switch\.local\.json$'; then
+    echo "blocked: game files, generated code, the Lossless DLL, shaders or the console's address in the commits"; exit 1; fi
+done
+exit 0
